@@ -1,6 +1,5 @@
 "use client";
 import { useState, type FormEvent } from "react";
-import { Cross } from "lucide-react";
 import { request } from "../lib/api";
 export default function Login() {
   const [message, setMessage] = useState(""),
@@ -25,8 +24,7 @@ export default function Login() {
   return (
     <main className="auth">
       <a className="brand" href="/">
-        <Cross size={24} aria-hidden="true" />
-        kemisto
+        <img className="kemisto-logo" src="/branding/kemisto-horizontal-primary.svg" alt="Kemisto.com" width={220} height={38} />
       </a>
       <h1>Superadmin sign in</h1>
       <p>Use your separately provisioned platform account.</p>

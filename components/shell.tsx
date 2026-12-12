@@ -166,7 +166,7 @@ export default function SuperadminShell() {
       <div className="demo-layout" id="top">
         <aside className={"demo-sidebar " + (menu ? "is-open" : "")}>
           <a className="brand" href="/">
-            kemisto<span>superadmin</span>
+            <img className="kemisto-logo kemisto-logo-sidebar" src="/branding/kemisto-horizontal-white.svg" alt="Kemisto.com" width={220} height={38} /><span>superadmin</span>
           </a>
           <p className="sidebar-caption">Platform operations</p>
           <nav aria-label="Superadmin sections">
