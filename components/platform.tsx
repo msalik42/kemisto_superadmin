@@ -2,11 +2,14 @@
 import { useState } from "react";
 import { useSuperadmin, Panel, Table, Empty } from "./shell";
 import { money, plans, stamp } from "../lib/data";
+import { Plus } from "lucide-react";
+import CreateBusiness from "./create-business";
 export function Platform() {
   const { data, update } = useSuperadmin(),
     [query, setQuery] = useState(""),
     [status, setStatus] = useState("all"),
     [selectedId, setSelectedId] = useState<string | null>(null);
+  const [creating, setCreating] = useState(false);
   const selected = data.stores.find((s) => s.id === selectedId);
   const stores = data.stores.filter(
     (s) =>
@@ -44,7 +47,19 @@ export function Platform() {
           </section>
         ))}
       </div>
-      <Panel title="Pharmacies">
+      <Panel
+        title="Pharmacies"
+        action={
+          <button
+            type="button"
+            className="provision-primary create-business-trigger"
+            onClick={() => setCreating(true)}
+          >
+            <Plus size={18} aria-hidden="true" />
+            Create business account
+          </button>
+        }
+      >
         <div className="filters">
           <label>
             Find a pharmacy
@@ -151,6 +166,7 @@ export function Platform() {
         </Table>
         {!stores.length && <Empty>No pharmacies match these filters.</Empty>}
       </Panel>
+      {creating && <CreateBusiness onClose={() => setCreating(false)} />}
       {selected && (
         <Panel
           title={selected.name}

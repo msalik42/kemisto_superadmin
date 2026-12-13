@@ -23,9 +23,15 @@ import Login from "./login";
 import PasswordSecurity from "./password-security";
 import { request, platformOperations, type Envelope } from "../lib/api";
 import { LogOut } from "lucide-react";
+import {
+  businessPayload,
+  type NewBusiness,
+  type CreatedBusiness,
+} from "../lib/business-account";
 type PlatformContext = {
   data: Demo;
   update: (action: (data: Demo) => Demo, message: string) => Promise<boolean>;
+  createBusiness: (input: NewBusiness) => Promise<CreatedBusiness>;
 };
 const Context = createContext<PlatformContext | null>(null);
 export function useSuperadmin() {
@@ -92,6 +98,7 @@ export default function SuperadminShell() {
     [menu, setMenu] = useState(false);
 
   const current = useRef<Envelope | null>(null);
+  const mutationLock = useRef(false);
   const [saving, setSaving] = useState(false),
     [needsLogin, setNeedsLogin] = useState(false),
     [loadError, setLoadError] = useState("");
@@ -130,7 +137,8 @@ export default function SuperadminShell() {
       </main>
     );
   async function update(action: (value: Demo) => Demo, message: string) {
-    if (!current.current || saving) return false;
+    if (!current.current || mutationLock.current) return false;
+    mutationLock.current = true;
     setSaving(true);
     try {
       const operations = platformOperations(
@@ -158,15 +166,49 @@ export default function SuperadminShell() {
       setMessage(failure.message);
       return false;
     } finally {
+      mutationLock.current = false;
+      setSaving(false);
+    }
+  }
+  async function createBusiness(input: NewBusiness) {
+    if (mutationLock.current)
+      throw new Error("Wait for the current change to finish.");
+    mutationLock.current = true;
+    setSaving(true);
+    setMessage("");
+    try {
+      const result = await request<Envelope & { created: CreatedBusiness }>(
+        "platform/businesses",
+        "POST",
+        businessPayload(input),
+      );
+      const { created, ...envelope } = result;
+      current.current = envelope;
+      setData(envelope.data);
+      setMessage(envelope.message || "Business account created.");
+      return created;
+    } catch (error) {
+      if ((error as Error & { status?: number }).status === 401)
+        setNeedsLogin(true);
+      throw error;
+    } finally {
+      mutationLock.current = false;
       setSaving(false);
     }
   }
   return (
-    <Context.Provider value={{ data, update }}>
+    <Context.Provider value={{ data, update, createBusiness }}>
       <div className="demo-layout" id="top">
         <aside className={"demo-sidebar " + (menu ? "is-open" : "")}>
           <a className="brand" href="/">
-            <img className="kemisto-logo kemisto-logo-sidebar" src="/branding/kemisto-horizontal-white.svg" alt="Kemisto.com" width={220} height={38} /><span>superadmin</span>
+            <img
+              className="kemisto-logo kemisto-logo-sidebar"
+              src="/branding/kemisto-horizontal-white.svg"
+              alt="Kemisto.com"
+              width={220}
+              height={38}
+            />
+            <span>superadmin</span>
           </a>
           <p className="sidebar-caption">Platform operations</p>
           <nav aria-label="Superadmin sections">

@@ -7,7 +7,7 @@ async function forward(
   const { path } = await params;
   const route = path.join("/");
   if (
-    !/^platform\/(auth\/(login|logout|me|forgot-password|reset-password|change-password)|state|commands)$/.test(
+    !/^platform\/(auth\/(login|logout|me|forgot-password|reset-password|change-password)|state|commands|businesses|subdomain)$/.test(
       route,
     )
   )

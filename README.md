@@ -13,3 +13,15 @@ Manage pharmacy status and plans, view pharmacy details and activity, resolve su
 No platform operation uses localStorage or sample-store fallback data. The business admin is a separate application and repository.
 
 Run npm run build and npm run typecheck. See ../api/README.md for authentication, provisioning, migration and database integration tests.
+
+## Create a business Admin account
+
+Open **Pharmacies > Create business account**. Enter the pharmacy name, available website address, store phone number, optional city, plan, owner name and owner email. The address is checked automatically while typing and is checked again by the API at creation.
+
+Choose **Owner sets their password** to create an invited owner with a one-time setup link valid for one hour. Copy the link from the success dialog and share it with the owner. The invitation is also queued in the existing mail outbox; email is not claimed as sent. If SMTP is not configured, the dialog explicitly explains that the link must be shared manually. Closing the dialog clears the displayed link from memory.
+
+Choose **Set an initial password** to create an active owner who can immediately use the business Admin login. Passwords must have at least 12 characters. The password is cleared after creation, is not returned by the API and is never included in audit entries or email.
+
+A successful creation refreshes the pharmacy list. The business, draft pharmacy, owner, audit entry and optional invitation records are created atomically. Creation does not sign in as the owner, grant platform access, publish the website, mark the phone verified or record WhatsApp consent. Existing business registration remains available separately.
+
+Verification: `npm test`, `npm run typecheck`, `npm run build`.
