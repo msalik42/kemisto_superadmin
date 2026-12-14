@@ -783,3 +783,132 @@ img.kemisto-logo {
   width: 100%;
   margin-bottom: 8px;
 }
+
+.partner-pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.partner-pagination > span:first-child {
+  margin-right: auto;
+}
+.partner-review-error {
+  color: #b42318;
+  overflow-wrap: anywhere;
+}
+.partner-review-dialog {
+  width: min(760px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+}
+.partner-review-dialog::backdrop {
+  background: rgb(11 29 58 / 55%);
+}
+.partner-review-dialog[open],
+.partner-review-dialog form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.partner-review-dialog header,
+.partner-review-dialog footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.partner-review-dialog header p {
+  font-size: 14px;
+  margin: 0 0 4px;
+}
+.partner-review-dialog footer {
+  justify-content: flex-end;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.partner-review-body {
+  padding: 24px;
+  overflow-y: auto;
+}
+.partner-review-body dl {
+  margin: 0 0 24px;
+}
+.partner-review-body dl > div {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.partner-review-body dt {
+  color: var(--muted);
+  font-size: 14px;
+}
+.partner-review-body dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.partner-introduction {
+  white-space: pre-wrap;
+}
+.partner-review-body fieldset {
+  border: 1px solid var(--line);
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.partner-review-body legend {
+  font-weight: bold;
+  padding: 0 8px;
+}
+.partner-review-body label {
+  display: grid;
+  gap: 6px;
+}
+.partner-review-body textarea {
+  min-height: 100px;
+  resize: vertical;
+  max-width: 100%;
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  color: var(--ink);
+}
+.partner-review-hint {
+  font-size: 14px;
+  margin: 0;
+}
+.partner-review-body :is(input, select) {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .partner-review-body dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .partner-review-dialog header,
+  .partner-review-dialog footer,
+  .partner-review-body {
+    padding: 16px;
+  }
+  .partner-review-body fieldset {
+    padding: 12px;
+  }
+  .partner-pagination {
+    gap: 8px;
+  }
+}
