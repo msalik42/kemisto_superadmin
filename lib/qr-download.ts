@@ -1,7 +1,7 @@
 export async function exportQrPdf(
   endpoint: string,
   codes: string[],
-  layout: "A5" | "A4-4",
+  layout: "A5" | "A4-1" | "A4-2" | "A4-4",
   print = false,
 ) {
   const tab = print ? window.open("about:blank", "_blank") : null;

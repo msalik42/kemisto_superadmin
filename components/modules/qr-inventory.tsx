@@ -35,7 +35,7 @@ export default function QrInventory() {
   const [quantity, setQuantity] = useState(1),
     [busy, setBusy] = useState(false);
   const [selected, setSelected] = useState<string[]>([]),
-    [layout, setLayout] = useState<"A5" | "A4-4">("A5");
+    [layout, setLayout] = useState<"A5" | "A4-1" | "A4-2" | "A4-4">("A5");
   const [editing, setEditing] = useState<Code | null>(null),
     [pharmacy, setPharmacy] = useState("");
   const [disabled, setDisabled] = useState(false),
@@ -276,9 +276,13 @@ export default function QrInventory() {
             Print layout
             <select
               value={layout}
-              onChange={(e) => setLayout(e.target.value as "A5" | "A4-4")}
+              onChange={(e) =>
+                setLayout(e.target.value as "A5" | "A4-1" | "A4-2" | "A4-4")
+              }
             >
               <option value="A5">A5 / one display per page</option>
+              <option value="A4-1">A4 / one display per page</option>
+              <option value="A4-2">A4 / two displays (landscape)</option>
               <option value="A4-4">A4 / four labels per page</option>
             </select>
           </label>
@@ -531,10 +535,10 @@ export default function QrInventory() {
                 {history.map((h) => (
                   <li key={h.id}>
                     <strong>
-                      {h.previousStatus || "Created"} → {h.status}
+                      {h.previousStatus || "Created"} â†’ {h.status}
                     </strong>
                     <span>
-                      {storeName(h.previousPharmacyId)} →{" "}
+                      {storeName(h.previousPharmacyId)} â†’{" "}
                       {storeName(h.pharmacyId)}
                     </span>
                     <small>
