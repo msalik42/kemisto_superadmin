@@ -9,7 +9,9 @@ async function forward(
   if (
     !/^platform\/(auth\/(login|logout|me|forgot-password|reset-password|change-password)|state|commands|businesses|subdomain)$/.test(
       route,
-    )
+    ) &&
+    !/^platform\/partner-applications(?:\/[0-9a-fA-F-]{36})?$/.test(route) &&
+    route !== "public/partner-locations"
   )
     return Response.json({ message: "Endpoint not found." }, { status: 404 });
   const origin = process.env.SUPERADMIN_ORIGIN;
@@ -71,4 +73,5 @@ async function forward(
 export const GET = forward,
   POST = forward,
   PUT = forward,
-  DELETE = forward;
+  DELETE = forward,
+  PATCH = forward;

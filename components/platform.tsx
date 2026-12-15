@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useSuperadmin, Panel, Table, Empty } from "./shell";
 import { money, plans, stamp } from "../lib/data";
 import { Plus } from "lucide-react";
+import PartnerApplications from "./partner-applications";
 import CreateBusiness from "./create-business";
 export function Platform() {
   const { data, update } = useSuperadmin(),
@@ -47,6 +48,7 @@ export function Platform() {
           </section>
         ))}
       </div>
+      <PartnerApplications />
       <Panel
         title="Pharmacies"
         action={

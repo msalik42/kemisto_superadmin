@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import {
+  Handshake,
   Building2,
   LayoutDashboard,
   LifeBuoy,
@@ -87,6 +88,7 @@ export function Empty({ children }: { children: ReactNode }) {
 const links: [string, string, LucideIcon][] = [
   ["top", "Overview", LayoutDashboard],
   ["pharmacies", "Pharmacies", Building2],
+  ["partner-applications", "Partner applications", Handshake],
   ["support-queue", "Support queue", LifeBuoy],
   ["sample-subscriptions", "Subscriptions", CreditCard],
   ["recent-pharmacy-activity", "Activity", Activity],
