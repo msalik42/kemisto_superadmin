@@ -912,3 +912,205 @@ img.kemisto-logo {
     gap: 8px;
   }
 }
+
+.business-store-limit {
+  padding: 24px;
+  margin: 0 0 24px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--theme-page);
+}
+.business-store-limit h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.business-store-limit p {
+  margin: 8px 0;
+}
+.business-store-limit form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin-block: 20px;
+}
+.business-store-limit label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+.business-store-limit input {
+  max-width: 180px;
+}
+.business-store-limit .business-limit-hint {
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .business-store-limit {
+    padding: 16px;
+  }
+  .business-store-limit form {
+    align-items: stretch;
+  }
+  .business-store-limit label,
+  .business-store-limit form > button {
+    width: 100%;
+  }
+  .business-store-limit input {
+    max-width: none;
+  }
+}
+
+.demo-sidebar nav a[aria-current="page"] {
+  background: var(--theme-dark-hover);
+  color: #fff;
+  border-radius: 4px;
+  box-shadow: inset 3px 0 0 #93c5fd;
+}
+.platform-skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  transform: translateY(-150%);
+  background: #fff;
+  color: var(--theme-dark);
+  padding: 12px 16px;
+  border-radius: 4px;
+}
+.platform-skip:focus {
+  transform: none;
+}
+.table-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 10px;
+  color: var(--primary);
+  text-underline-offset: 4px;
+  text-decoration: none;
+}
+.table-link:hover {
+  background: var(--theme-soft);
+  text-decoration: underline;
+}
+.overview-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+}
+.overview-links > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  min-width: 0;
+}
+.overview-links strong {
+  display: block;
+  color: var(--theme-dark);
+}
+.overview-links span span {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.overview-links > a:hover strong {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 680px) {
+  .overview-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.subscription-summary h3 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  color: var(--theme-dark);
+}
+.subscription-rates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding-block: 24px;
+  border-block: 1px solid var(--line);
+  margin-top: 24px;
+}
+.subscription-rates > div > span {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.subscription-rates strong {
+  font-size: 30px;
+  line-height: 1.3;
+  color: var(--theme-dark);
+}
+.subscription-rates small {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.subscription-promotion {
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+  background: var(--theme-soft);
+  border-left: 3px solid var(--primary);
+  color: var(--ink);
+}
+.subscription-promotion strong {
+  color: var(--primary);
+}
+.subscription-promotion span,
+.subscription-note {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.subscription-summary ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+}
+.subscription-summary li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.subscription-summary li svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: var(--primary);
+}
+.subscription-request {
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.subscription-request > button {
+  min-height: 48px;
+}
+@media (max-width: 800px) {
+  .subscription-rates {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .subscription-summary ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

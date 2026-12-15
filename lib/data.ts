@@ -1,3 +1,4 @@
+import type { SubscriptionPlan } from "./subscription-plan";
 export type Role = "Owner" | "Manager" | "Viewer";
 export type Medicine = {
   id: string;
@@ -30,6 +31,7 @@ export type Staff = {
   status: "Active" | "Invited";
 };
 export type Store = {
+  businessId?: string;
   recordVersion?: string;
   id: string;
   name: string;
@@ -81,42 +83,23 @@ export type Ticket = {
   message: string;
   status: "Open" | "Resolved";
 };
+export type BusinessAllowance = {
+  id: string;
+  name: string;
+  storeLimit: number;
+  recordVersion: string;
+  storeCount: number;
+};
 export type Demo = {
+  subscriptionPlan?: SubscriptionPlan;
+  businesses?: BusinessAllowance[];
   version: 1;
   stores: Store[];
   activity: Activity[];
   invoices: Invoice[];
   tickets: Ticket[];
 };
-export const plans = [
-  {
-    name: "Starter",
-    price: 999,
-    features: [
-      "Website and QR website",
-      "Inventory imports",
-      "Public pharmacy profile",
-    ],
-  },
-  {
-    name: "Professional",
-    price: 1999,
-    features: [
-      "All Starter features",
-      "Stock sync agent API",
-      "Templates and analytics",
-    ],
-  },
-  {
-    name: "Business",
-    price: 3999,
-    features: [
-      "All Professional features",
-      "Custom domain connection",
-      "Staff and branch management",
-    ],
-  },
-];
+
 export function money(amount: number) {
   return new Intl.NumberFormat("en-IN", {
     style: "currency",

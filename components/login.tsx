@@ -1,7 +1,27 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { request } from "../lib/api";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { safeSuperadminPath } from "../lib/routes";
 export default function Login() {
+  const router = useRouter();
+  useEffect(() => {
+    let active = true;
+    request("platform/auth/me")
+      .then(() => {
+        if (active)
+          router.replace(
+            safeSuperadminPath(
+              new URLSearchParams(window.location.search).get("next"),
+            ),
+          );
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [router]);
   const [message, setMessage] = useState(""),
     [busy, setBusy] = useState(false);
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -14,7 +34,12 @@ export default function Login() {
         email: fields.get("email"),
         password: fields.get("password"),
       });
-      window.location.reload();
+      router.replace(
+        safeSuperadminPath(
+          new URLSearchParams(window.location.search).get("next"),
+        ),
+      );
+      router.refresh();
     } catch (error) {
       setMessage((error as Error).message);
     } finally {
@@ -23,9 +48,15 @@ export default function Login() {
   }
   return (
     <main className="auth">
-      <a className="brand" href="/">
-        <img className="kemisto-logo" src="/branding/kemisto-horizontal-primary.svg" alt="Kemisto.com" width={220} height={38} />
-      </a>
+      <Link className="brand" href="/login">
+        <img
+          className="kemisto-logo"
+          src="/branding/kemisto-horizontal-primary.svg"
+          alt="Kemisto.com"
+          width={220}
+          height={38}
+        />
+      </Link>
       <h1>Superadmin sign in</h1>
       <p>Use your separately provisioned platform account.</p>
       <form onSubmit={submit}>
@@ -48,7 +79,7 @@ export default function Login() {
         <button disabled={busy}>{busy ? "Signing in..." : "Sign in"}</button>
       </form>
       <p>
-        <a href="/recovery">Forgot your password?</a>
+        <Link href="/recovery">Forgot your password?</Link>
       </p>
     </main>
   );

@@ -428,17 +428,7 @@ export default function CreateBusiness({ onClose }: { onClose: () => void }) {
                 {field("city", "City (optional)", "text", "address-level2")}
                 <div className="provision-field">
                   <label htmlFor={id + "-plan"}>Plan</label>
-                  <select
-                    id={id + "-plan"}
-                    value={draft.plan}
-                    onChange={(event) =>
-                      change("plan", event.target.value as NewBusiness["plan"])
-                    }
-                  >
-                    {["Starter", "Professional", "Business"].map((plan) => (
-                      <option key={plan}>{plan}</option>
-                    ))}
-                  </select>
+                  <input id={id + "-plan"} value="Kemisto Complete" readOnly />
                 </div>
               </div>
             </fieldset>

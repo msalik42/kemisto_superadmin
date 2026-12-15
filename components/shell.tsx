@@ -13,22 +13,32 @@ import {
   LayoutDashboard,
   LifeBuoy,
   CreditCard,
+  ReceiptText,
   Activity,
   KeyRound,
   Menu,
   type LucideIcon,
 } from "lucide-react";
 import { type Demo } from "../lib/data";
-import { Platform } from "./platform";
-import Login from "./login";
-import PasswordSecurity from "./password-security";
-import { request, platformOperations, type Envelope } from "../lib/api";
+import {
+  request,
+  platformOperations,
+  platformSessionExpiredEvent,
+  type Envelope,
+} from "../lib/api";
 import { LogOut } from "lucide-react";
 import {
   businessPayload,
   type NewBusiness,
   type CreatedBusiness,
 } from "../lib/business-account";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  activeSuperadminPath,
+  superadminRoute,
+  superadminLoginPath,
+} from "../lib/routes";
 type PlatformContext = {
   data: Demo;
   update: (action: (data: Demo) => Demo, message: string) => Promise<boolean>;
@@ -86,15 +96,20 @@ export function Empty({ children }: { children: ReactNode }) {
   return <p className="demo-empty">{children}</p>;
 }
 const links: [string, string, LucideIcon][] = [
-  ["top", "Overview", LayoutDashboard],
-  ["pharmacies", "Pharmacies", Building2],
-  ["partner-applications", "Partner applications", Handshake],
-  ["support-queue", "Support queue", LifeBuoy],
-  ["sample-subscriptions", "Subscriptions", CreditCard],
-  ["recent-pharmacy-activity", "Activity", Activity],
-  ["password-security", "Password security", KeyRound],
+  ["/overview", "Overview", LayoutDashboard],
+  ["/pharmacies", "Pharmacies", Building2],
+  ["/partner-applications", "Partner applications", Handshake],
+  ["/support", "Support queue", LifeBuoy],
+  ["/payments", "Payment requests", ReceiptText],
+  ["/subscriptions", "Subscriptions", CreditCard],
+  ["/activity", "Activity", Activity],
+  ["/password-security", "Password security", KeyRound],
 ];
-export default function SuperadminShell() {
+export default function SuperadminShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname(),
+    router = useRouter();
+  const route = superadminRoute(pathname);
+  const heading = useRef<HTMLHeadingElement>(null);
   const [data, setData] = useState<Demo | null>(null),
     [message, setMessage] = useState(""),
     [menu, setMenu] = useState(false);
@@ -104,6 +119,16 @@ export default function SuperadminShell() {
   const [saving, setSaving] = useState(false),
     [needsLogin, setNeedsLogin] = useState(false),
     [loadError, setLoadError] = useState("");
+  useEffect(() => {
+    const expire = () => {
+      setNeedsLogin(true);
+      setData(null);
+      current.current = null;
+    };
+    window.addEventListener(platformSessionExpiredEvent, expire);
+    return () =>
+      window.removeEventListener(platformSessionExpiredEvent, expire);
+  }, []);
   useEffect(() => {
     let active = true;
     request<Envelope>("platform/state")
@@ -123,7 +148,20 @@ export default function SuperadminShell() {
       active = false;
     };
   }, []);
-  if (needsLogin) return <Login />;
+  useEffect(() => {
+    if (needsLogin) router.replace(superadminLoginPath(pathname));
+  }, [needsLogin, pathname, router]);
+  useEffect(() => {
+    setMenu(false);
+    setMessage("");
+    heading.current?.focus({ preventScroll: true });
+  }, [pathname]);
+  if (needsLogin)
+    return (
+      <main className="loading">
+        <p role="status">Redirecting to Superadmin sign in...</p>
+      </main>
+    );
   if (loadError)
     return (
       <main className="loading">
@@ -200,9 +238,12 @@ export default function SuperadminShell() {
   }
   return (
     <Context.Provider value={{ data, update, createBusiness }}>
+      <a className="platform-skip" href="#superadmin-content">
+        Skip to main content
+      </a>
       <div className="demo-layout" id="top">
         <aside className={"demo-sidebar " + (menu ? "is-open" : "")}>
-          <a className="brand" href="/">
+          <Link className="brand" href="/overview">
             <img
               className="kemisto-logo kemisto-logo-sidebar"
               src="/branding/kemisto-horizontal-white.svg"
@@ -211,14 +252,21 @@ export default function SuperadminShell() {
               height={38}
             />
             <span>superadmin</span>
-          </a>
+          </Link>
           <p className="sidebar-caption">Platform operations</p>
-          <nav aria-label="Superadmin sections">
-            {links.map(([id, label, Icon]) => (
-              <a key={id} href={"#" + id} onClick={() => setMenu(false)}>
+          <nav id="superadmin-navigation" aria-label="Superadmin modules">
+            {links.map(([href, label, Icon]) => (
+              <Link
+                key={href}
+                href={href}
+                aria-current={
+                  activeSuperadminPath(pathname, href) ? "page" : undefined
+                }
+                onClick={() => setMenu(false)}
+              >
                 <Icon size={18} aria-hidden="true" />
                 {label}
-              </a>
+              </Link>
             ))}
           </nav>
           <button
@@ -228,6 +276,9 @@ export default function SuperadminShell() {
                 await request("platform/auth/logout", "POST");
                 setNeedsLogin(true);
                 setData(null);
+                current.current = null;
+                router.replace("/login");
+                router.refresh();
               } catch (error) {
                 setMessage((error as Error).message);
               }
@@ -243,6 +294,7 @@ export default function SuperadminShell() {
               className="quiet menu-toggle"
               onClick={() => setMenu(!menu)}
               aria-expanded={menu}
+              aria-controls="superadmin-navigation"
             >
               <Menu size={18} aria-hidden="true" />
               Menu
@@ -253,9 +305,11 @@ export default function SuperadminShell() {
           <p className="sample-notice">
             Signed in as {current.current.user.email}
           </p>
-          <main className="demo-main">
+          <main className="demo-main" id="superadmin-content">
             <p className="eyebrow">Kemisto operations</p>
-            <h1>Superadmin</h1>
+            <h1 ref={heading} tabIndex={-1}>
+              {route?.title || "Superadmin"}
+            </h1>
             <p role="status" aria-live="polite" className="feedback">
               {message}
             </p>
@@ -264,10 +318,7 @@ export default function SuperadminShell() {
               disabled={saving}
               aria-busy={saving}
             >
-              <Platform />
-              <Panel title="Password security">
-                <PasswordSecurity />
-              </Panel>
+              {children}
             </fieldset>
           </main>
         </div>

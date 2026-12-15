@@ -5,7 +5,7 @@ export type NewBusiness = {
   ownerEmail: string;
   phone: string;
   city: string;
-  plan: "Starter" | "Professional" | "Business";
+  plan: "Kemisto Complete";
   accessMethod: "invite" | "password";
   password: string;
 };
@@ -29,7 +29,7 @@ export const emptyBusiness: NewBusiness = {
   ownerEmail: "",
   phone: "",
   city: "",
-  plan: "Starter",
+  plan: "Kemisto Complete",
   accessMethod: "invite",
   password: "",
 };
