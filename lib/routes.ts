@@ -1,6 +1,7 @@
 export const superadminRoutes = [
   { path: "/overview", title: "Overview", view: "overview" },
   { path: "/pharmacies", title: "Pharmacies", view: "pharmacies" },
+  { path: "/qr-codes", title: "QR inventory", view: "qr-codes" },
   {
     path: "/partner-applications",
     title: "Partner applications",

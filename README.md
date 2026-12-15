@@ -50,3 +50,8 @@ The `(workspace)` route group uses a shared persistent shell so navigation prese
 Subscriptions displays only Kemisto Complete using the API catalog: INR 500 one-time registration per branch, promotional INR 0 monthly subscription for the first 6 months (first 1,000 stores; eligibility confirmed manually), then INR 299/month per branch. There is no yearly choice or tier selector. New business provisioning uses the same plan.
 
 Business owners can send an activation request from Admin > Subscription. Review these under Subscriptions; contact the owner to establish eligibility and payment arrangements for the per-branch registration fee, then mark the request reviewed. Review does not collect money or falsely activate a paid period. Current branch limits remain independently controlled in pharmacy details. Legacy invoices retain their original data; pending obsolete tier requests cannot be marked paid to reactivate an old plan.
+
+
+## QR inventory
+
+`/qr-codes` generates 1-100 permanent display IDs, lists/searches codes, selects codes across pages and downloads vector A5 or four-per-A4 PDFs. Reprint any selection without generating new IDs. Manage a display to assign/unassign a branch, disable/enable it or inspect assignment history. Reassignment of an existing printed display needs acknowledgement and a fresh server revision. Only active Superadmin accounts may modify mappings. Generation and print errors are shown; no destination is embedded permanently in the QR. Install the API printing dependencies and configure its permanent `QR_PUBLIC_ORIGIN` before printing.

@@ -11,6 +11,9 @@ async function forward(
       route,
     ) &&
     !/^platform\/partner-applications(?:\/[0-9a-fA-F-]{36})?$/.test(route) &&
+    !/^platform\/qr-codes(?:\/(?:print|[2-9A-HJ-NP-Z]{10}(?:\/(?:history|artwork))?))?$/.test(
+      route,
+    ) &&
     route !== "public/partner-locations"
   )
     return Response.json({ message: "Endpoint not found." }, { status: 404 });
@@ -53,13 +56,18 @@ async function forward(
           ? undefined
           : await req.text(),
         cache: "no-store",
-        signal: AbortSignal.timeout(30000),
+        signal: AbortSignal.timeout(
+          route.endsWith("qr-codes/print") ? 120000 : 30000,
+        ),
       },
     );
     const headers = new Headers({
-      "Content-Type": "application/json",
+      "Content-Type":
+        upstream.headers.get("content-type") || "application/json",
       "Cache-Control": "no-store",
     });
+    const disposition = upstream.headers.get("content-disposition");
+    if (disposition) headers.set("Content-Disposition", disposition);
     for (const cookie of upstream.headers.getSetCookie())
       headers.append("Set-Cookie", cookie);
     return new Response(upstream.body, { status: upstream.status, headers });

@@ -12,6 +12,7 @@ test("every Superadmin module has its own unique URL and title", () => {
   const paths = [
     "/overview",
     "/pharmacies",
+    "/qr-codes",
     "/partner-applications",
     "/support",
     "/payments",

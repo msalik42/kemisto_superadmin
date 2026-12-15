@@ -17,6 +17,7 @@ import {
   Activity,
   KeyRound,
   Menu,
+  QrCode,
   type LucideIcon,
 } from "lucide-react";
 import { type Demo } from "../lib/data";
@@ -98,6 +99,7 @@ export function Empty({ children }: { children: ReactNode }) {
 const links: [string, string, LucideIcon][] = [
   ["/overview", "Overview", LayoutDashboard],
   ["/pharmacies", "Pharmacies", Building2],
+  ["/qr-codes", "QR inventory", QrCode],
   ["/partner-applications", "Partner applications", Handshake],
   ["/support", "Support queue", LifeBuoy],
   ["/payments", "Payment requests", ReceiptText],

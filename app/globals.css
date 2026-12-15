@@ -1114,3 +1114,161 @@ img.kemisto-logo {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Permanent QR inventory uses the existing navy dashboard tokens. */
+.qr-inventory-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.qr-inventory-toolbar label {
+  display: grid;
+  gap: 6px;
+  font-size: 16px;
+}
+.qr-inventory-toolbar input[type="number"] {
+  width: 110px;
+}
+.qr-inventory-toolbar > span {
+  color: var(--muted);
+  padding-bottom: 10px;
+}
+.qr-inventory-search {
+  flex: 1;
+  min-width: 220px;
+}
+.qr-print-toolbar {
+  padding-block: 18px;
+  border-block: 1px solid var(--line);
+}
+.qr-inventory-note {
+  font-size: 15px;
+  max-width: 75ch;
+}
+.qr-inventory-local {
+  padding: 14px 18px;
+  background: #fff7ed;
+  border-left: 3px solid #9a3412;
+  color: #7c2d12;
+}
+.qr-permanent-url {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.demo-table input[type="checkbox"],
+.qr-checkbox input {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  margin: 12px;
+  accent-color: var(--theme-primary);
+}
+.qr-selection-row td {
+  font-size: 14px;
+  color: var(--muted);
+}
+.qr-inventory-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+.qr-inventory-pagination > span:first-child {
+  margin-right: auto;
+}
+.qr-mapping-dialog {
+  width: min(860px, calc(100% - 32px));
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 28px;
+  color: var(--ink);
+}
+.qr-mapping-dialog::backdrop {
+  background: rgb(11 29 58 / 55%);
+}
+.qr-mapping-dialog > header {
+  display: flex;
+  align-items: start;
+  gap: 16px;
+  justify-content: space-between;
+}
+.qr-mapping-dialog header p {
+  margin: 8px 0 24px;
+}
+.qr-mapping-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 28px;
+}
+.qr-mapping-grid form > label:not(.qr-checkbox) {
+  display: grid;
+  gap: 8px;
+}
+.qr-mapping-grid select {
+  max-width: 100%;
+  width: 100%;
+}
+.qr-mapping-grid form {
+  min-width: 0;
+}
+.qr-checkbox {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-block: 14px;
+}
+.qr-checkbox input {
+  flex-shrink: 0;
+}
+.qr-mapping-dialog footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.qr-inventory-preview {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border: 1px solid var(--line);
+}
+.qr-history {
+  padding-left: 20px;
+}
+.qr-history li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.qr-history span,
+.qr-history small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .qr-mapping-grid {
+    grid-template-columns: 1fr;
+  }
+  .qr-mapping-dialog {
+    padding: 20px;
+  }
+  .qr-inventory-toolbar label {
+    width: 100%;
+  }
+  .qr-inventory-search {
+    min-width: 0;
+  }
+}
