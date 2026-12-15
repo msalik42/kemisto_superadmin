@@ -535,10 +535,10 @@ export default function QrInventory() {
                 {history.map((h) => (
                   <li key={h.id}>
                     <strong>
-                      {h.previousStatus || "Created"} â†’ {h.status}
+                      {h.previousStatus || "Created"} {"\u2192"} {h.status}
                     </strong>
                     <span>
-                      {storeName(h.previousPharmacyId)} â†’{" "}
+                      {storeName(h.previousPharmacyId)} {"\u2192"}{" "}
                       {storeName(h.pharmacyId)}
                     </span>
                     <small>
